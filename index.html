@@ -550,11 +550,11 @@
     var sixty = capped * RATE;                 // 60% 금액
     var day, badge, badgeCls;
 
-    if (sixty > MAX_DAY) {
+    if (sixty >= MAX_DAY) {
       day = MAX_DAY;
       badge = "상한액 적용 · 하루 68,100원";
       badgeCls = "warn";
-    } else if (sixty < MIN_DAY) {
+    } else if (sixty <= MIN_DAY) {
       day = MIN_DAY;
       badge = "최저임금 하한액 적용";
       badgeCls = "ok";
@@ -587,10 +587,10 @@
     if (wage <= 0) {
       tip.className = "tip warn";
       tipText.innerHTML = "퇴직 전 3개월 평균 월급을 입력하면 바로 계산됩니다.";
-    } else if (sixty < MIN_DAY) {
+    } else if (sixty <= MIN_DAY) {
       tip.className = "tip";
       tipText.innerHTML = "계산된 60% 금액(" + won(sixty) + "원)이 하한보다 적어 <b>하한액</b>이 적용됩니다. 월급이 335만 원 아래라면 대부분 하한액을 받습니다.";
-    } else if (sixty > MAX_DAY) {
+    } else if (sixty >= MAX_DAY) {
       tip.className = "tip";
       tipText.innerHTML = "월급이 높아 <b>상한액</b>에 걸렸습니다. 1일 평균임금이 113,500원(월급 약 345만 원)을 넘으면 하루 68,100원으로 고정됩니다.";
     } else {
