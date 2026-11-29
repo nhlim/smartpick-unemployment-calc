@@ -626,6 +626,13 @@
   ageEl.addEventListener("input", calc);
   disEl.addEventListener("change", calc);
 
+  Array.prototype.forEach.call(document.querySelectorAll(".presets button"), function(b){
+    b.addEventListener("click", function(){
+      wageEl.value = b.dataset.wage;
+      wageEl.dispatchEvent(new Event("input", { bubbles:true }));
+    });
+  });
+
   periodBtns.forEach(function(btn){
     btn.addEventListener("click", function(){
       periodIdx = parseInt(btn.dataset.i, 10);
