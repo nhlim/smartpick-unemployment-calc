@@ -540,7 +540,7 @@
     var age = parseInt(ageEl.value, 10);
     if (isNaN(age)) age = 0;
     var older = age >= 50 || disEl.checked;
-    return { days: TABLE[periodIdx][older ? "over" : "under"], older: older };
+    return { days: TABLE[periodIdx][older ? "over" : "under"], older: older, nm: TABLE[periodIdx].nm };
   }
 
   function calc(){
