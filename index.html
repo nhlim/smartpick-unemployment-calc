@@ -352,7 +352,7 @@
     <div class="money-row">
       <span class="won-mark" aria-hidden="true">₩</span>
       <label class="sr-only" for="wage">퇴직 전 3개월 평균 월급 (세전, 원)</label>
-      <input type="number" id="wage" value="3000000" min="0" max="100000000" step="100000" inputmode="numeric" aria-describedby="wageHint">
+      <input type="text" id="wage" value="3,000,000" inputmode="numeric" autocomplete="off" aria-describedby="wageHint">
       <span class="unit">원</span>
     </div>
     <p class="hintline" id="wageHint">기본급·수당·상여 포함, 세전 기준입니다. 3개월 <b>합계</b>를 알고 있다면 <b>÷3</b> 한 값을 넣으세요.</p>
@@ -549,8 +549,19 @@
     return { days: TABLE[periodIdx][older ? "over" : "under"], older: older, nm: TABLE[periodIdx].nm };
   }
 
+  function wageValue(){
+    var d = (wageEl.value || "").replace(/[^0-9]/g, "");
+    if (!d) return 0;
+    return Math.max(0, Math.min(parseInt(d, 10) || 0, 100000000));
+  }
+  function formatWage(){
+    var n = wageValue();
+    wageEl.value = n ? n.toLocaleString("ko-KR") : "";
+    return n;
+  }
+
   function calc(){
-    var wage = Math.max(0, Math.min(Number(wageEl.value) || 0, 100000000));
+    var wage = wageValue();
     var base = wage * 3 / DAYS3;              // 1일 평균임금
     var capped = Math.min(base, CEIL_BASE);    // 기초일액(A)
     var sixty = capped * RATE;                 // 60% 금액
@@ -623,7 +634,7 @@
 
   // 이벤트
   wageEl.addEventListener("input", function(){
-    var v = Number(wageEl.value);
+    var v = formatWage();
     Array.prototype.forEach.call(document.querySelectorAll(".presets button"), function(b){
       b.setAttribute("aria-pressed", String(Number(b.dataset.wage) === v));
     });
@@ -634,7 +645,7 @@
 
   Array.prototype.forEach.call(document.querySelectorAll(".presets button"), function(b){
     b.addEventListener("click", function(){
-      wageEl.value = b.dataset.wage;
+      wageEl.value = Number(b.dataset.wage).toLocaleString("ko-KR");
       wageEl.dispatchEvent(new Event("input", { bubbles:true }));
     });
   });
