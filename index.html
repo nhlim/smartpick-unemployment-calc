@@ -297,6 +297,9 @@
   .basis th,.basis td{border-bottom:1px solid #eef3f9;padding:5px 3px;text-align:right}
   .basis th:first-child,.basis td:first-child{text-align:left}
   .basis thead th{color:var(--sub);font-weight:650}
+  .basis table.rates{table-layout:fixed}
+  .basis table.rates th:first-child,.basis table.rates td:first-child{width:40%}
+  .basis table.rates th:nth-child(2),.basis table.rates td:nth-child(2){width:31%}
 
   /* hub link */
   .hub{background:linear-gradient(150deg,#0d2a4a,#155e9c);color:#fff;border:none}
@@ -477,8 +480,8 @@
     <div class="card-h"><span class="step" aria-hidden="true">i</span><h2 id="h-basis">계산 기준과 한계</h2></div>
     <div class="basis">
       <h3>2026년 구직급여(실업급여) 기준</h3>
-      <table>
-        <thead><tr><th>구분</th><th>2026년</th><th>2025년 이직자</th></tr></thead>
+      <table class="rates">
+        <thead><tr><th>구분</th><th>2026년</th><th>2025년 이직</th></tr></thead>
         <tbody>
           <tr><td>1일 상한액</td><td>68,100원</td><td>66,000원</td></tr>
           <tr><td>1일 하한액(8시간)</td><td>66,048원</td><td>64,192원</td></tr>
